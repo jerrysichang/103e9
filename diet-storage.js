@@ -16,6 +16,7 @@ function oldestKeptKey() {
 
 /** @returns {DietState} */
 function defaultState() {
+  const now = new Date().toISOString()
   return {
     goals: {
       calories: 2000,
@@ -24,7 +25,50 @@ function defaultState() {
       fatG: 65,
     },
     days: {},
-    favorites: [],
+    favorites: [
+      {
+        id: 'preset-fried-egg-toast',
+        label: 'Fried egg on toast',
+        description: 'Fried egg on toast',
+        analysis: {
+          calories: 300,
+          proteinG: 15,
+          carbsG: 30,
+          fatG: 12,
+          summary: 'Fried egg on toast',
+        },
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        id: 'preset-turkey-egg-cheese-roll',
+        label: 'Turkey egg and cheese on roll',
+        description: 'Turkey egg and cheese on roll',
+        analysis: {
+          calories: 450,
+          proteinG: 28,
+          carbsG: 40,
+          fatG: 18,
+          summary: 'Turkey egg and cheese on roll',
+        },
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        id: 'preset-bagel-lox-cream-cheese',
+        label: 'Bagel with lox and a little cream cheese',
+        description: 'Bagel with lox and a little cream cheese',
+        analysis: {
+          calories: 380,
+          proteinG: 20,
+          carbsG: 52,
+          fatG: 10,
+          summary: 'Bagel with lox and a little cream cheese',
+        },
+        createdAt: now,
+        updatedAt: now,
+      },
+    ],
   }
 }
 
@@ -51,10 +95,17 @@ function normalizeState(raw) {
     days[k] = { entries }
   }
   const favoritesRaw = Array.isArray(o.favorites) ? o.favorites : []
-  const favorites = favoritesRaw
+  const userFavorites = favoritesRaw
     .filter(f => f && typeof f === 'object')
     .map(normalizeFavorite)
     .filter(Boolean)
+  
+  // Merge preset favorites with user favorites, keeping presets that don't already exist
+  const presetFavorites = base.favorites
+  const existingIds = new Set(userFavorites.map(f => f.id))
+  const favoritesToAdd = presetFavorites.filter(preset => !existingIds.has(preset.id))
+  const favorites = [...favoritesToAdd, ...userFavorites]
+  
   return { goals, days, favorites }
 }
 
