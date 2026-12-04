@@ -477,6 +477,21 @@ const HOME_FUEL_PREVIEWS = [
     label: 'Deli turkey sandwich',
     macros: { calories: 380, proteinG: 25, carbsG: 45, fatG: 10 },
   },
+  {
+    id: 'egg-toast',
+    label: 'Egg toast',
+    macros: { calories: 320, proteinG: 18, carbsG: 30, fatG: 12 },
+  },
+  {
+    id: 'rice-tuna',
+    label: 'Rice with tuna',
+    macros: { calories: 580, proteinG: 35, carbsG: 90, fatG: 5 },
+  },
+  {
+    id: 'turkey-egg-cheese-roll',
+    label: 'Turkey egg and cheese on roll',
+    macros: { calories: 480, proteinG: 30, carbsG: 40, fatG: 18 },
+  },
 ]
 
 /** @type {string | null} */
